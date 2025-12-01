@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Animated gradient background */
+        body {
+            background: linear-gradient(-45deg, #1a202c, #2d3748, #1e3a5f, #2d3748);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating animation for the card */
+        .login-card {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pulse animation for title */
+        .pulse-text {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Shake animation for errors */
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* Glow effect on focus */
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+        }
+
+        /* Button press animation */
+        .btn-press:active {
+            transform: scale(0.95);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(244, 63, 94, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 4s ease-in infinite;
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Stagger particle animations */
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            left: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .particle:nth-child(3) {
+            left: 30%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(4) {
+            left: 40%;
+            animation-delay: 1.5s;
+        }
+
+        .particle:nth-child(5) {
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(6) {
+            left: 60%;
+            animation-delay: 2.5s;
+        }
+
+        .particle:nth-child(7) {
+            left: 70%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(8) {
+            left: 80%;
+            animation-delay: 3.5s;
+        }
+
+        .particle:nth-child(9) {
+            left: 90%;
+            animation-delay: 4s;
+        }
+
+        /* Success animation */
+        .success-bounce {
+            animation: successBounce 0.6s ease;
+        }
+
+        @keyframes successBounce {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Input slide in */
+        .slide-in-1 {
+            animation: slideIn 0.6s ease 0.2s backwards;
+        }
+
+        .slide-in-2 {
+            animation: slideIn 0.6s ease 0.4s backwards;
+        }
+
+        .slide-in-3 {
+            animation: slideIn 0.6s ease 0.6s backwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex justify-center items-center p-6 overflow-hidden">
+
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div
+        class="bg-gray-800/80 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full max-w-sm login-card fade-in border border-gray-700">
+        <h1 class="text-3xl font-bold text-center text-rose-400 mb-6 pulse-text">Welcome Back</h1>
+
+        <form id="loginForm" class="space-y-5">
+            <div class="slide-in-1">
+                <label class="block text-gray-300 mb-1 font-medium">Username</label>
+                <input type="text" id="username" required placeholder="Enter username"
+                    class="w-full px-4 py-3 rounded-lg bg-gray-700 text-gray-100 focus:ring-2 focus:ring-rose-500 outline-none input-glow transition-all duration-300">
+            </div>
+
+            <div class="slide-in-2">
+                <label class="block text-gray-300 mb-1 font-medium">Password</label>
+                <input type="password" id="password" required placeholder="Enter password"
+                    class="w-full px-4 py-3 rounded-lg bg-gray-700 text-gray-100 focus:ring-2 focus:ring-rose-500 outline-none input-glow transition-all duration-300">
+            </div>
+
+            <button type="submit"
+                class="slide-in-3 w-full bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white py-3 rounded-lg font-semibold transition-all duration-300 btn-press shadow-lg hover:shadow-rose-500/50">
+                Login
+            </button>
+        </form>
+
+        <p id="error" class="text-red-400 text-sm text-center mt-4 hidden font-medium">
+            ❌ Invalid username or password.
+        </p>
+
+        <p id="success" class="text-green-400 text-sm text-center mt-4 hidden font-medium">
+            ✅ Login successful! Redirecting...
+        </p>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const errorMsg = document.getElementById("error");
+        const successMsg = document.getElementById("success");
+        const loginCard = document.querySelector(".login-card");
+
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+
+            // Hide previous messages
+            errorMsg.classList.add("hidden");
+            successMsg.classList.add("hidden");
+
+            // Accept ANY non-empty username and password
+            if (user !== "" && pass !== "") {
+                // Show success message
+                successMsg.classList.remove("hidden");
+                successMsg.classList.add("success-bounce");
+
+                // Add success animation to card
+                loginCard.style.animation = "float 0.5s ease, successBounce 0.6s ease";
+
+                // Save login status
+                sessionStorage.setItem("loggedIn", "true");
+                sessionStorage.setItem("username", user);
+
+                // Redirect after animation
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 1200);
+            } else {
+                // Show error with shake animation
+                errorMsg.classList.remove("hidden");
+                loginCard.classList.add("shake");
+
+                // Remove shake class after animation
+                setTimeout(() => {
+                    loginCard.classList.remove("shake");
+                }, 500);
+            }
+        });
+
+        // Add sparkle effect on input focus
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+
+            input.addEventListener('blur', function () {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+/* ========================================
+   ANIMATED GRADIENT BACKGROUND
+   ======================================== */
+body {
+    background: linear-gradient(-45deg, #1a202c, #2d3748, #1e3a5f, #2d3748);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* ========================================
+   FLOATING PARTICLES
+   ======================================== */
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: rgba(244, 63, 94, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rise 4s ease-in infinite;
+    z-index: 1;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Stagger particle animations */
+.particle:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    left: 15%;
+    animation-delay: 0.8s;
+}
+
+.particle:nth-child(3) {
+    left: 25%;
+    animation-delay: 1.6s;
+}
+
+.particle:nth-child(4) {
+    left: 35%;
+    animation-delay: 2.4s;
+}
+
+.particle:nth-child(5) {
+    left: 45%;
+    animation-delay: 3.2s;
+}
+
+.particle:nth-child(6) {
+    left: 55%;
+    animation-delay: 0.4s;
+}
+
+.particle:nth-child(7) {
+    left: 65%;
+    animation-delay: 1.2s;
+}
+
+.particle:nth-child(8) {
+    left: 75%;
+    animation-delay: 2s;
+}
+
+.particle:nth-child(9) {
+    left: 85%;
+    animation-delay: 2.8s;
+}
+
+.particle:nth-child(10) {
+    left: 95%;
+    animation-delay: 3.6s;
+}
+
+
+/* ========================================
+   ENTRANCE ANIMATIONS
+   ======================================== */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ========================================
+   ALBUM ART ANIMATION
+   ======================================== */
+#album-art {
+    transition: transform 0.5s ease;
+}
+
+#album-art:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+
+/* ========================================
+   PLAY BUTTON ANIMATION
+   ======================================== */
+#play-pause-button {
+    transition: all 0.3s ease;
+}
+
+#play-pause-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(244, 63, 94, 0.6);
+}
+
+#play-pause-button:active {
+    transform: scale(0.95);
+}
+
+
+/* ========================================
+   CONTROL BUTTONS GLOW
+   ======================================== */
+.control-btn {
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.8));
+}
+
+
+/* ========================================
+   NAVIGATION HOVER EFFECT
+   ======================================== */
+nav li {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+nav li::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #f43f5e;
+    transition: width 0.3s ease;
+}
+
+nav li:hover::after {
+    width: 100%;
+}
+
+/* Active navigation item */
+nav li.active-nav::after {
+    width: 100%;
+}
+
+nav li.active-nav {
+    color: #f43f5e;
+}
+
+
+/* ========================================
+   SEARCH BUTTON ANIMATION
+   ======================================== */
+#search-button {
+    transition: all 0.3s ease;
+}
+
+#search-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+}
+
+
+/* ========================================
+   INPUT GLOW ON FOCUS
+   ======================================== */
+input:focus {
+    box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+}
+
+
+/* ========================================
+   LIKE BUTTON ANIMATION
+   ======================================== */
+#like-button {
+    transition: all 0.3s ease;
+}
+
+#like-button:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+#like-button:active {
+    transform: scale(0.9);
+}
+
+
+/* ========================================
+   WAVEFORM BARS ANIMATION
+   ======================================== */
+.wave-bar {
+    width: 4px;
+    background: linear-gradient(to top, #f43f5e, #fb7185);
+    border-radius: 2px;
+    margin: 0 2px;
+    animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        height: 10px;
+    }
+
+    50% {
+        height: 40px;
+    }
+}
+
+/* Stagger wave animation */
+.wave-bar:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.wave-bar:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.wave-bar:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.wave-bar:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.wave-bar:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.wave-bar:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.wave-bar:nth-child(7) {
+    animation-delay: 0.2s;
+}
+
+.wave-bar:nth-child(8) {
+    animation-delay: 0.1s;
+}
+
+
+/* ========================================
+   TOAST ANIMATION
+   ======================================== */
+.toast-show {
+    animation: slideInRight 0.4s ease;
+}
+
+
+/* ========================================
+   LOADING SPINNER
+   ======================================== */
+#loading-spinner i {
+    animation: spin 1s linear infinite, pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+
+/* ========================================
+   GLASSMORPHISM EFFECT
+   ======================================== */
+.glass {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* ========================================
+   RANGE SLIDER CUSTOM STYLING
+   ======================================== */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #f43f5e;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #f43f5e;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+}
+
+
+/* ========================================
+   SMOOTH SCROLLING
+   ======================================== */
+#playlist-results {
+    scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   Z-INDEX LAYERING
+   ======================================== */
+nav,
+#app {
+    position: relative;
+    z-index: 10;
+}

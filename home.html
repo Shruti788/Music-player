@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="text-gray-100 font-sans min-h-screen p-4 md:p-8">
+
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- ⭐ NAVBAR -->
+    <nav class="w-full glass rounded-xl p-4 mb-6 shadow-lg flex justify-between items-center fade-in">
+        <div id="welcome-user" class="text-lg font-semibold text-rose-400"></div>
+
+        <ul class="flex space-x-6 text-gray-300 font-medium">
+            <li class="text-rose-400 cursor-pointer transition active-nav">Home</li>
+            <li class="hover:text-rose-400 cursor-pointer transition">About</li>
+            <li id="liked-nav" class="hover:text-rose-400 cursor-pointer transition">Liked Songs</li>
+        </ul>
+    </nav>
+
+    <!-- Main Application -->
+    <div id="app" class="max-w-7xl mx-auto rounded-xl shadow-2xl glass p-6 space-y-6 md:flex md:space-y-0 md:space-x-6">
+
+        <!-- Left Column -->
+        <div id="playlist-section"
+            class="md:w-1/3 w-full glass rounded-lg p-4 shadow-lg flex flex-col order-2 md:order-1 slide-in-left">
+            <h2 class="text-xl font-bold mb-4 text-rose-400">Search Music (Previews)</h2>
+
+            <div class="mb-4 flex space-x-2">
+                <input type="text" id="search-input" placeholder="Search for a song or artist..."
+                    class="flex-grow p-2 rounded-lg bg-gray-700/50 border border-gray-600 text-sm focus:border-rose-500 transition-all outline-none">
+
+                <button id="search-button"
+                    class="bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 shadow-md">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div id="playlist-results" class="flex-grow overflow-y-auto space-y-2 pr-2 h-64 md:h-auto">
+                <p id="search-status" class="text-sm text-gray-400">Search results will appear here...</p>
+            </div>
+
+            <div id="loading-spinner" class="hidden text-center mt-4">
+                <i class="fas fa-spinner text-rose-500 text-2xl"></i>
+                <p class="text-rose-400 mt-2 text-sm">Searching...</p>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div id="player-section"
+            class="md:w-2/3 w-full p-6 glass rounded-lg shadow-lg order-1 md:order-2 slide-in-right">
+            <h1
+                class="text-3xl font-extrabold mb-6 text-center bg-gradient-to-r from-rose-400 to-pink-500 bg-clip-text text-transparent">
+                Music Player</h1>
+
+            <!-- Album + Info -->
+            <div class="flex flex-col items-center mb-6">
+                <img id="album-art" src="https://placehold.co/200x200/1F2937/9CA3AF?text=No+Track"
+                    class="w-48 h-48 md:w-64 md:h-64 rounded-xl shadow-xl object-cover mb-4 border-2 border-rose-500/30">
+
+                <div class="text-center">
+                    <h2 id="track-title" class="text-xl md:text-2xl font-bold truncate max-w-sm">Select a song to play
+                    </h2>
+                    <p id="track-artist" class="text-rose-400 text-md truncate max-w-sm">Use the search bar on the left
+                    </p>
+                </div>
+            </div>
+
+            <!-- Waveform Visualizer -->
+            <div id="waveform-visualizer"
+                class="flex justify-center items-end h-16 w-full mb-6 p-2 rounded-lg bg-gray-800/50">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+
+            <!-- Progress -->
+            <div class="flex items-center space-x-4 mb-6">
+                <span id="current-time" class="text-sm text-gray-400 w-12 text-right">0:00</span>
+                <input type="range" id="progress-slider" min="0" max="100" value="0"
+                    class="w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                <span id="duration-time" class="text-sm text-gray-400 w-12 text-left">0:30</span>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center items-center space-x-6 mb-6">
+                <button id="prev-button" class="text-gray-400 hover:text-rose-500 p-2 control-btn">
+                    <i class="fas fa-step-backward text-xl"></i>
+                </button>
+
+                <button id="play-pause-button"
+                    class="bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white p-4 rounded-full shadow-lg">
+                    <i id="play-pause-icon" class="fas fa-play text-2xl"></i>
+                </button>
+
+                <button id="next-button" class="text-gray-400 hover:text-rose-500 p-2 control-btn">
+                    <i class="fas fa-step-forward text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Volume -->
+            <div class="flex justify-center items-center space-x-4 mb-4">
+                <i id="volume-icon" class="fas fa-volume-up text-gray-400"></i>
+
+                <input type="range" id="volume-slider" min="0" max="100" value="70"
+                    class="w-32 h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- ❤️ Like Button -->
+            <div class="flex justify-center">
+                <button id="like-button" class="text-3xl">
+                    <i id="like-icon" class="far fa-heart text-gray-400 hover:text-rose-500"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast"
+        class="hidden fixed bottom-6 right-6 bg-gradient-to-r from-rose-600 to-rose-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+    </div>
+
+    <!-- Hidden Audio -->
+    <audio id="audio-player"></audio>
+
+    <!-- 🔐 Redirect + Welcome Username -->
+    <script>
+        if (!sessionStorage.getItem("loggedIn")) {
+            window.location.href = "login.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const username = sessionStorage.getItem("username") || "User";
+            const el = document.getElementById("welcome-user");
+            if (el) el.textContent = `Welcome, ${username}`;
+        });
+    </script>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
